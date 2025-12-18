@@ -1,0 +1,7 @@
+D:\xampp\php\php.exe
+
+/*
+ALTER TABLE `transactions` ADD `purchase_id` INT UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Purchase ID for sell relations' AFTER `selling_price_group_id`; 
+/*/
+
+/*ALTER TABLE `contacts` ADD `balance_new` DECIMAL(22,4) NOT NULL DEFAULT '0.0000 ' AFTER `balance`; */ -- Done

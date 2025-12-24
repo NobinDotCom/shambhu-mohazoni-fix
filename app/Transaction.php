@@ -326,11 +326,16 @@ class Transaction extends Model
     {
         $payment_status = $transaction->payment_status;
 
-        if (in_array($payment_status, ['partial', 'due']) && !empty($transaction->pay_term_number) && !empty($transaction->pay_term_type)) {
+        if( in_array($payment_status, ['partial', 'due']) 
+            && ! empty($transaction->pay_term_number) 
+            && ! empty($transaction->pay_term_type) )
+        {
             $transaction_date = \Carbon::parse($transaction->transaction_date);
             $due_date = $transaction->pay_term_type == 'days' ? $transaction_date->addDays($transaction->pay_term_number) : $transaction_date->addMonths($transaction->pay_term_number);
             $now = \Carbon::now();
-            if ($now->gt($due_date)) {
+            
+            if( $now->gt($due_date) ) 
+            {
                 $payment_status = $payment_status == 'due' ? 'overdue' : 'partial-overdue';
             }
         }

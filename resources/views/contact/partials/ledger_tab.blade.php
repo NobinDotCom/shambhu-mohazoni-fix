@@ -1,11 +1,13 @@
 @php
     $transaction_types = [];
-    if(in_array($contact->type, ['both', 'supplier'])){
+    if(in_array($contact->type, ['both', 'supplier']))
+    {
         $transaction_types['purchase'] = __('lang_v1.purchase');
         $transaction_types['purchase_return'] = __('lang_v1.purchase_return');
     }
 
-    if(in_array($contact->type, ['both', 'customer'])){
+    if(in_array($contact->type, ['both', 'customer']))
+    {
         $transaction_types['sell'] = __('sale.sale');
         $transaction_types['sell_return'] = __('lang_v1.sell_return');
     }
@@ -46,5 +48,7 @@
         </div>
     </div>
     
-    <div id="contact_ledger_div">N</div>
+    <div id="contact_ledger_div">
+        <div style="padding:10px 25px;">Loading...</div>
+    </div>
 </div>

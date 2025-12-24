@@ -118,18 +118,23 @@
 {{-- New Ledger Added By Nobin at 2025-10-05 --}}
 
 <div class="col-md-12 col-sm-12 @if(!empty($for_pdf)) width-100 @endif">
-	<p class="text-primary" style="text-align: center;">
+	
+	<h2 class="text-primary" style="text-align: center; background-color: rgb(24, 49, 241); color: white !important; padding: 20px 5px !important;">
 		<strong>
 			New Ledger
 		</strong>
-	</p>
+	</h2>
+
 	<div class="table-responsive">
-	<table class="table table-striped @if(!empty($for_pdf)) table-pdf td-border @endif" id="ledger_table">
+	
+		<table class="table table-striped @if(!empty($for_pdf)) table-pdf td-border @endif" id="ledger_table">
 		<thead>
 			<tr class="row-border blue-heading">
 				<th width="18%" class="text-left">Date</th>
 				<th width="9%" class="text-left">Transaction Type</th>
 				<th width="8%" class="text-right">Transaction Amount</th>
+				<th width="8%" class="text-right">Debit</th>
+				<th width="8%" class="text-right">Credit</th>
 				<th width="10%" class="text-right">Balance</th>
 			</tr>
 		</thead>
@@ -138,6 +143,7 @@
 			@php
 				$new_balance = 0;
 			@endphp
+
 			@foreach($ledger_new as $data)
 				@php
 					$new_balance += $data->trans_amount;
@@ -146,11 +152,15 @@
 					<td class="row-border">{{@format_datetime( $data->trans_date )}}</td>
 					<td>{{$data->trans_label}}</td>
 					<td style="text-align: right;">{{ format_currency($data->trans_amount) }}</td>
+					<td style="text-align: right;"></td>
+					<td style="text-align: right;"></td>
 					<td style="text-align: right;">{{ format_currency($new_balance) }}</td>
 				</tr>
 			@endforeach
 
 		</tbody>
 	</table>
+
 	</div>
-</div>
+
+</div><!-- End New Ledger Created By Nobin -->

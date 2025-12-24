@@ -1434,7 +1434,7 @@ SELECT
     trans_date,
     trans_amount,
     trans_label,
-    (" . (Double)$opening_balance . " + SUM(trans_amount) OVER (ORDER BY trans_date ASC)) AS running_balance
+    (" . (double)$opening_balance . " + SUM(trans_amount) OVER (ORDER BY trans_date ASC)) AS running_balance
 FROM (
     SELECT 
         ts.transaction_date AS trans_date, 
@@ -1450,7 +1450,7 @@ FROM (
         CASE
             WHEN tp.payment_ref_no LIKE 'PP%' THEN tp.amount
             WHEN tp.payment_ref_no LIKE 'SP%' THEN -tp.amount
-            ELSE 0
+            ELSE tp.amount
         END AS trans_amount,
         CASE
             WHEN tp.payment_ref_no LIKE 'PP%' THEN 'Purchase Payment'
@@ -1458,7 +1458,7 @@ FROM (
             ELSE 'Other Payment'
         END AS trans_label 
     FROM transaction_payments AS tp
-    WHERE tp.payment_for = " . (int)$contact_id . " AND tp.`status` = 1
+    WHERE tp.payment_for = " . (int)$contact_id . " AND tp.`status` > 0
 
     UNION ALL
 
@@ -1478,6 +1478,7 @@ FROM (
     FROM transactions AS ts
     WHERE ts.contact_id = " . (int)$contact_id . " AND ts.`type` = 'sell'
 ) AS all_trans
+WHERE all_trans.trans_date BETWEEN '{$start_date}' AND '{$end_date}'
 ORDER BY trans_date ASC";
 
         $ledger_new = DB::select($sql);

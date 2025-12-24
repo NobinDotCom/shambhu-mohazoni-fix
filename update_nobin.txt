@@ -5,3 +5,4 @@ ALTER TABLE `transactions` ADD `purchase_id` INT UNSIGNED NOT NULL DEFAULT '0' C
 /*/
 
 /*ALTER TABLE `contacts` ADD `balance_new` DECIMAL(22,4) NOT NULL DEFAULT '0.0000 ' AFTER `balance`; */ -- Done
+

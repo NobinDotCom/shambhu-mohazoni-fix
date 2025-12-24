@@ -5892,6 +5892,7 @@ class TransactionUtil extends Util
         {
             $inputs['account_id'] = $request->input('account_id');
         }
+        $inputs['status'] = 1;
 
         //Upload documents if added
         $inputs['document'] = $this->uploadFile($request, 'document', 'documents');
